@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="password" id="inlineAdminPw" placeholder="Enter admin password" onkeyup="if(event.key==='Enter')inlineLogin()">
           </div>
           <button class="btn-primary" onclick="inlineLogin()">Login</button>
-          <p style="margin-top:12px;font-size:11px;color:#999;">Default: admin123</p>
           <p id="inlineLoginError" style="color:var(--primary);font-size:12px;margin-top:8px;display:none;">Invalid password</p>
         </div>
       </div>`;
