@@ -511,7 +511,7 @@ function doLogin() {
   const settings = getSettings();
   if (pw === (settings.adminPassword || 'admin123')) {
     sessionStorage.setItem('ibc_admin', 'true');
-    window.location.href = 'admin.html';
+    window.location.href = 'desk-3ade8abd11.html';
   } else {
     document.getElementById('loginError').style.display = 'block';
   }
