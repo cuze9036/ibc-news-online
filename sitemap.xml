@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://ibcnews.online/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ibcnews.online/news/</loc><lastmod>2026-12-15</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ibcnews.online/news/robert-shemin-exposed.html</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/mM6TNbAUcIM/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Robert Shemin Exposed: The $1 Million FTC Case Behind the Real Estate Guru</video:title>
-      <video:description>Robert Shemin exposed: the FTC alleged the real estate author netted at least $1 million from Ganadores, a Spanish-language coaching scheme. Inside the case, the $77,000 flipping claim and the permanent court ban.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/mM6TNbAUcIM</video:player_loc>
-      <video:duration>1060</video:duration>
-    </video:video>
-  </url>
+    <video:video><video:thumbnail_loc>https://i.ytimg.com/vi/mM6TNbAUcIM/maxresdefault.jpg</video:thumbnail_loc><video:title>Robert Shemin Exposed: The $1 Million FTC Case Behind the Real Estate Guru</video:title><video:description>Robert Shemin exposed: the FTC alleged the real estate author netted at least $1 million from Ganadores, a Spanish-language coaching scheme. Inside the case, the $77,000 flipping claim and the permanent court ban.</video:description><video:player_loc>https://www.youtube.com/embed/mM6TNbAUcIM</video:player_loc><video:duration>1060</video:duration></video:video></url>
   <url><loc>https://ibcnews.online/page.html?p=about</loc><priority>0.4</priority></url>
   <url><loc>https://ibcnews.online/page.html?p=contact</loc><priority>0.3</priority></url>
 </urlset>

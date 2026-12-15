@@ -771,3 +771,27 @@ function showToast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
+
+
+// --- Export original articles for the static SEO build (upload the file to GitHub as data/articles.json) ---
+const SEO_SKIP = /^(agg_|a\d+$|vid1$)/;   // aggregated copies of other outlets and demo/sample stories are not indexed
+function exportForSeo() {
+  const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-').slice(0, 80);
+  const ytId = (u) => { const m = String(u || '').match(/(?:embed\/|v=|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : undefined; };
+  const cats = (typeof getCategories === 'function' ? getCategories() : []) || [];
+  const catName = (id) => (cats.find((c) => c.id === id) || {}).name || id;
+  const list = getArticles().filter((a) => a && a.title && a.content && !SEO_SKIP.test(a.id) && a.seo !== false && !a.sourceUrl)
+    .map((a) => ({
+      id: a.id, slug: a.slug || slug(a.title), title: a.title, description: (a.excerpt || '').slice(0, 300),
+      content: a.content, category: catName(a.category), author: a.author || 'IBC News Desk',
+      image: a.image && !String(a.image).startsWith('data:') ? a.image : (ytId(a.videoUrl) ? 'https://i.ytimg.com/vi/' + ytId(a.videoUrl) + '/maxresdefault.jpg' : undefined),
+      youtubeId: ytId(a.videoUrl), publishedAt: a.publishedAt || new Date().toISOString(), modifiedAt: new Date().toISOString(),
+      keywords: Array.isArray(a.tags) ? a.tags : String(a.tags || '').split(',').map((t) => t.trim()).filter(Boolean),
+    }));
+  const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const el = document.createElement('a');
+  el.href = url; el.download = 'articles.json'; el.click();
+  URL.revokeObjectURL(url);
+  showToast(list.length + ' article(s) exported. Upload articles.json to GitHub → data/ folder.');
+}

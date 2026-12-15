@@ -1,0 +1,33 @@
+name: SEO build
+# Rebuilds article pages, sitemaps and RSS whenever data/articles.json changes,
+# notifies IndexNow (Bing, Yandex, ...) and asks GitHub Pages to redeploy.
+on:
+  push:
+    branches: [master]
+    paths: ['data/articles.json', 'tools/build.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build static article pages, sitemaps and feed
+        run: node tools/build.mjs --ping
+        env:
+          INDEXNOW_KEY: 4a368b2616cd1185b44b3b79c215d8f1
+      - name: Commit generated files
+        run: |
+          git config user.name "ibc-seo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news sitemap.xml news-sitemap.xml feed.xml
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "SEO build: regenerate article pages and sitemaps" && git push; fi
+      - name: Request a GitHub Pages rebuild
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}

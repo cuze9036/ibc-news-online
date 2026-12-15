@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ibcnews.online/sitemap.xml
+Sitemap: https://ibcnews.online/news-sitemap.xml

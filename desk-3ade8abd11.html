@@ -335,6 +335,7 @@
           <p style="color:#888;font-size:13px;margin-bottom:16px;">Export or import your news data for backup or migration.</p>
           <div style="display:flex;gap:12px;">
             <button class="btn-new" onclick="exportData()">&#128229; Export Data</button>
+            <button class="btn-new" onclick="exportForSeo()" title="Download data/articles.json for Google indexing">&#128269; Export for Google (articles.json)</button>
             <button class="btn-cancel" onclick="document.getElementById('importFile').click()">&#128228; Import Data</button>
             <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
             <button class="btn-cancel" style="color:var(--primary);border-color:var(--primary);" onclick="resetData()">&#128465; Reset to Defaults</button>
